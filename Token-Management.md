@@ -20,7 +20,7 @@ If you plan to use Cassandra to handle the tokens the following KEYSPACE and TAB
         "token" text,
         updatetime timeuuid
     )
-
+   ```SQL
    CREATE TABLE dyno_bootstrap.locks (
 	key blob,
 	column1 text,
@@ -41,5 +41,6 @@ If you plan to use Cassandra to handle the tokens the following KEYSPACE and TAB
 	AND min_index_interval = 256
 	AND read_repair_chance = 1.0
 	AND speculative_retry = 'NONE';
+   ```
 
 The client code can be found in [CassandraInstranceFactory](https://github.com/Netflix/dynomite-manager/blob/dev/dynomitemanager/src/main/java/com/netflix/dynomitemanager/identity/CassandraInstanceFactory.java).
