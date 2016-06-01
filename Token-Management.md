@@ -21,12 +21,12 @@ If you plan to use Cassandra to handle the tokens the following KEYSPACE and TAB
         updatetime timeuuid
     )
 
-   CREATE TABLE dyno_bootstrap.locks (
+	CREATE TABLE dyno_bootstrap.locks (
 	key blob,
 	column1 text,
 	value blob,
 	PRIMARY KEY (key, column1)
-   ) WITH COMPACT STORAGE
+	) WITH COMPACT STORAGE
 	AND CLUSTERING ORDER BY (column1 ASC)
 	AND bloom_filter_fp_chance = 0.01
 	AND caching = '{"keys":"ALL", "rows_per_partition":"NONE"}'
